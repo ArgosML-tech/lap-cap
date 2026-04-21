@@ -1,0 +1,2 @@
+ID,name,baseUrl,authType,apiUser,active
+a0000000-0000-0000-0000-000000000001,S4HANA Mock,http://localhost:4004/s4mock,BASIC,mockuser,true

@@ -1,0 +1,4 @@
+ID,scenario_ID,s4ObjectType_code,s4ODataEntity,s4FilterExpr,lapOutputType,lapTypeName,fieldMappings,sortOrder,active
+c0000000-0000-0000-0000-000000000001,b0000000-0000-0000-0000-000000000001,SUPPLIER,A_BusinessPartner,BusinessPartnerCategory eq '2',node,Vendor,"{""BusinessPartner"":""uuid"",""BusinessPartnerFullName"":""name"",""Country"":""country"",""CreationDate"":""createdAt""}",1,true
+c0000000-0000-0000-0000-000000000002,b0000000-0000-0000-0000-000000000001,BANK_ACCOUNT,A_BusinessPartnerBank,,node,BankAccount,"{""BusinessPartner"":""vendorId"",""BankCountryKey"":""country"",""BankAccountName"":""name"",""IBAN"":""iban""}",2,true
+c0000000-0000-0000-0000-000000000003,b0000000-0000-0000-0000-000000000001,SUPPLIER_INVOICE,A_SupplierInvoice,,node,Invoice,"{""SupplierInvoice"":""uuid"",""Supplier"":""vendorId"",""DocumentDate"":""documentDate"",""InvoiceGrossAmount"":""amount"",""DocumentCurrency"":""currency""}",3,true

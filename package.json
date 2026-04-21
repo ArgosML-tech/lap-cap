@@ -1,0 +1,46 @@
+{
+  "name": "lap-cap",
+  "version": "1.0.0",
+  "description": "SAP CAP integration layer between S/4HANA and Link Analysis Platform",
+  "scripts": {
+    "start": "cds-serve",
+    "watch": "cds watch",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@sap/cds": "^9",
+    "@cap-js/sqlite": "^2",
+    "axios": "^1.7.0",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/cds-test": "^0"
+  },
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": ":memory:"
+        }
+      },
+      "auth": {
+        "kind": "mocked",
+        "users": {
+          "admin1": {
+            "password": "",
+            "roles": ["IntegrationAdmin"]
+          },
+          "operator1": {
+            "password": "",
+            "roles": ["IntegrationOperator"]
+          },
+          "auditor1": {
+            "password": "",
+            "roles": ["IntegrationAuditor"]
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+ID,sourceSystem_ID,vertical_code,name,description,active
+b0000000-0000-0000-0000-000000000001,a0000000-0000-0000-0000-000000000001,THIRD_PARTY_RISK,Third-Party Risk MVP,Extracts Suppliers + Bank Accounts + Invoices for third-party risk analysis,true

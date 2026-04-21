@@ -1,0 +1,28 @@
+node_modules/
+gen/
+.cds-services.json
+*.db
+*.sqlite
+*.log
+
+# CAP build artifacts
+gen/
+dist/
+
+# Fiori build
+app/*/dist/
+app/*/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# Test artifacts
+coverage/
+test-results/
+playwright-report/
+screenshots/

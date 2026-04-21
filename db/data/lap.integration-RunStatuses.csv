@@ -1,0 +1,6 @@
+code,name
+PENDING,Pending
+RUNNING,Running
+COMPLETED,Completed
+FAILED,Failed
+PARTIAL,Partial

@@ -1,0 +1,172 @@
+{
+  "_version": "1.65.0",
+  "sap.app": {
+    "id": "lap.integration.admin",
+    "type": "application",
+    "title": "LAP Integration Admin",
+    "description": "Manage extraction scenarios and monitor runs",
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/api/admin/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      },
+      "extractionService": {
+        "uri": "/odata/v4/api/extraction/",
+        "type": "OData",
+        "settings": { "odataVersion": "4.0" }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "fullWidth": true
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m":           {},
+        "sap.ui.core":     {},
+        "sap.fe.templates": {},
+        "sap.fe.core":     {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "httpHeaders": {
+            "Authorization": "Basic YWRtaW4xOg=="
+          }
+        }
+      },
+      "extraction": {
+        "dataSource": "extractionService",
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true,
+          "httpHeaders": {
+            "Authorization": "Basic YWRtaW4xOg=="
+          }
+        }
+      }
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.fe.core.AppRouter",
+        "viewType": "XML",
+        "async": true
+      },
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "ScenariosList",
+          "target": "ScenariosList"
+        },
+        {
+          "pattern": "ExtractionScenarios({key}):?query:",
+          "name": "ScenariosObjectPage",
+          "target": "ScenariosObjectPage"
+        },
+        {
+          "pattern": "source-systems:?query:",
+          "name": "SourceSystemsList",
+          "target": "SourceSystemsList"
+        },
+        {
+          "pattern": "SourceSystems({key}):?query:",
+          "name": "SourceSystemsObjectPage",
+          "target": "SourceSystemsObjectPage"
+        },
+        {
+          "pattern": "BusinessObjectMappings({key}):?query:",
+          "name": "MappingsObjectPage",
+          "target": "MappingsObjectPage"
+        },
+        {
+          "pattern": "ExtractionScenarios({scenarioKey})/runs({key}):?query:",
+          "name": "ExtractionRunObjectPage",
+          "target": "ExtractionRunObjectPage"
+        }
+      ],
+      "targets": {
+        "ScenariosList": {
+          "type": "Component",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "entitySet": "ExtractionScenarios",
+              "navigation": {
+                "ExtractionScenarios": {
+                  "detail": { "route": "ScenariosObjectPage" }
+                }
+              }
+            }
+          }
+        },
+        "ScenariosObjectPage": {
+          "type": "Component",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "ExtractionScenarios",
+              "navigation": {
+                "runs": {
+                  "detail": { "route": "ExtractionRunObjectPage" }
+                }
+              }
+            }
+          }
+        },
+        "SourceSystemsList": {
+          "type": "Component",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "entitySet": "SourceSystems",
+              "navigation": {
+                "SourceSystems": {
+                  "detail": { "route": "SourceSystemsObjectPage" }
+                }
+              }
+            }
+          }
+        },
+        "SourceSystemsObjectPage": {
+          "type": "Component",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "SourceSystems"
+            }
+          }
+        },
+        "MappingsObjectPage": {
+          "type": "Component",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "BusinessObjectMappings"
+            }
+          }
+        },
+        "ExtractionRunObjectPage": {
+          "type": "Component",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "ExtractionRuns"
+            }
+          }
+        }
+      }
+    }
+  }
+}

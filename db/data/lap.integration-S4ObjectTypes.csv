@@ -1,0 +1,7 @@
+code,name
+SUPPLIER,Business Partner (Supplier)
+BANK_ACCOUNT,Business Partner Bank Account
+SUPPLIER_INVOICE,Supplier Invoice
+CUSTOMER,Business Partner (Customer)
+EMPLOYEE,Employee
+CONTRACT,Purchasing Contract

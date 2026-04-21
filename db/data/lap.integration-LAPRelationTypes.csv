@@ -1,0 +1,5 @@
+code,name
+VENDOR_HAS_BANK,Vendor Has Bank Account
+VENDOR_HAS_INVOICE,Vendor Has Invoice
+PERSON_WORKS_FOR,Person Works For Company
+COMPANY_HAS_CONTRACT,Company Has Contract
